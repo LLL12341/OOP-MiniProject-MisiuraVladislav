@@ -1,0 +1,15 @@
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\bin\Debug\net9.0\MyProject.Application.deps.json
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\bin\Debug\net9.0\MyProject.Application.dll
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\bin\Debug\net9.0\MyProject.Application.pdb
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\bin\Debug\net9.0\MyProject.Domain.dll
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\bin\Debug\net9.0\MyProject.Domain.pdb
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\MyProject.Application.csproj.AssemblyReference.cache
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\MyProject.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\MyProject.Application.AssemblyInfoInputs.cache
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\MyProject.Application.AssemblyInfo.cs
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\MyProject.Application.csproj.CoreCompileInputs.cache
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\MyProjec.601C7CDF.Up2Date
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\MyProject.Application.dll
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\refint\MyProject.Application.dll
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\MyProject.Application.pdb
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Application\obj\Debug\net9.0\ref\MyProject.Application.dll
