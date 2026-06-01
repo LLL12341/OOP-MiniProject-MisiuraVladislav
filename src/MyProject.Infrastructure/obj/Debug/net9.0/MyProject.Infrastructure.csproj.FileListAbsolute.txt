@@ -15,3 +15,4 @@ C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladisl
 C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Infrastructure\obj\Debug\net9.0\refint\MyProject.Infrastructure.dll
 C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Infrastructure\obj\Debug\net9.0\MyProject.Infrastructure.pdb
 C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Infrastructure\obj\Debug\net9.0\ref\MyProject.Infrastructure.dll
+C:\Users\Администратор\Desktop\34 Lr\OOP-MiniProject-MisiuraVladislav\src\MyProject.Infrastructure\obj\Debug\net9.0\MyProject.Infrastructure.sourcelink.json
