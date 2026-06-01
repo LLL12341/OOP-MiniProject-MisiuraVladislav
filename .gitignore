@@ -1,0 +1,13 @@
+# Скомпільовані файли
+bin/
+obj/
+
+# Кеш та налаштування IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Файли ОС
+.DS_Store
+Thumbs.db
