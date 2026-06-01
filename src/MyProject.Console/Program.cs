@@ -1,68 +1,146 @@
 ﻿using System;
+using System.Linq;
 using MyProject.Application.Services;
-using MyProject.Domain.Entities;
+using MyProject.Domain.Strategies;
 using MyProject.Infrastructure.Repositories;
 
-// Налаштування для коректного відображення українського тексту в консолі Windows
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-// 1. Ініціалізуємо інфраструктуру (сховище даних у пам'яті)
-var repository = new InMemoryBookingRepository();
+// Ініціалізація бази та сервісів
+var repository = new FileBookingRepository();
 
-// Додамо один тестовий стіл у систему, щоб користувачу було що бронювати
-var sampleDesk = new Desk("Робоче місце №5 (біля вікна)", 120.00m);
-repository.AddDesk(sampleDesk);
+// Якщо база столів порожня, додаємо два базові столи для тестів
+if (!repository.GetAllDesks().Any())
+{
+    repository.AddDesk(new MyProject.Domain.Entities.Desk("Стіл біля вікна", 100m));
+    repository.AddDesk(new MyProject.Domain.Entities.Desk("Стіл у тихому кутку", 150m));
+}
 
-// 2. Створюємо сервіс бізнес-логіки та передаємо йому сховище через конструктор (DI)
 var bookingService = new BookingService(repository);
 
-Console.WriteLine("=== СИСТЕМА БРОНЮВАННЯ КОВОРКІНГУ (Ітерація 1) ===");
-Console.WriteLine($"Доступний ресурс: {sampleDesk.Name} | Ціна: {sampleDesk.PricePerHour} грн/год.");
-Console.WriteLine("--------------------------------------------------");
-
-// Запитуємо ім'я користувача
-Console.Write("Введіть ваше ім'я для здійснення бронювання: ");
-string userName = Console.ReadLine() ?? "Гість";
-
-// Для демонстрації бронюємо на сьогоднішню дату
-DateTime bookingDate = DateTime.Today;
-
-Console.WriteLine($"\nНадсилаємо запит на бронювання столу на сьогодні ({bookingDate.ToShortDateString()})...");
-
-// 3. Викликаємо наш вертикальний зріз: Console -> Application Service -> Domain Rules -> Repository
-var firstResult = bookingService.MakeBooking(sampleDesk.Id, userName, bookingDate);
-
-// 4. Обробка результату (Result Pattern)
-if (firstResult.IsSuccess)
+// Головний цикл програми
+while (true)
 {
-    Console.ForegroundColor = ConsoleColor.Green;
-    Console.WriteLine($"УСПІХ: Стіл успішно заброньовано для клієнта {userName}!");
-    Console.ResetColor();
-}
-else
-{
-    Console.ForegroundColor = ConsoleColor.Red;
-    Console.WriteLine($"ПОМИЛКА: {firstResult.ErrorMessage}");
-    Console.ResetColor();
-}
+    Console.WriteLine("\n=== МЕНЮ КОВОРКІНГУ (Ітерація 2) ===");
+    Console.WriteLine("1. Забронювати стіл (з вибором тарифу)");
+    Console.WriteLine("2. Скасувати бронювання");
+    Console.WriteLine("3. Показати всі активні бронювання (LINQ)");
+    Console.WriteLine("4. Показати загальний прибуток (Аналітика)");
+    Console.WriteLine("5. Популярність столів (Аналітика)");
+    Console.WriteLine("0. Вийти");
+    Console.Write("Оберіть дію: ");
 
-// 5. Перевірка бізнес-правила (спроба повторного бронювання того ж столу на ту ж дату)
-Console.WriteLine("\n--- Перевірка системи надійності (Double-Booking) ---");
-Console.WriteLine("Спробуємо ще раз надіслати запит на цей же стіл і дату від іншого імені...");
+    var choice = Console.ReadLine();
 
-var secondResult = bookingService.MakeBooking(sampleDesk.Id, "Андрій", bookingDate);
+    switch (choice)
+    {
+        case "1":
+            var desks = repository.GetAllDesks();
+            Console.WriteLine("\nДоступні столи:");
+            for (int i = 0; i < desks.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {desks[i].Name} - {desks[i].PricePerHour} грн/год");
+            }
+            Console.Write("Оберіть номер столу: ");
+            if (!int.TryParse(Console.ReadLine(), out int deskIndex) || deskIndex < 1 || deskIndex > desks.Count)
+            {
+                Console.WriteLine("Невірний вибір.");
+                break;
+            }
 
-if (secondResult.IsSuccess)
-{
-    Console.ForegroundColor = ConsoleColor.Green;
-    Console.WriteLine("УСПІХ: Повторне бронювання пройшло (це баг архітектури!)");
-    Console.ResetColor();
+            Console.Write("Введіть ваше ім'я: ");
+            string userName = Console.ReadLine() ?? "Гість";
+
+            Console.Write("Кількість годин: ");
+            if (!int.TryParse(Console.ReadLine(), out int hours)) hours = 1;
+
+            Console.WriteLine("Оберіть тариф: 1 - Стандартний, 2 - Студентський (-20%)");
+            string tariff = Console.ReadLine();
+            
+            // Використання патерну Strategy
+            IPriceCalculationStrategy strategy = tariff == "2" 
+                ? new StudentDiscountStrategy() 
+                : new StandardPriceStrategy();
+
+            var result = bookingService.MakeBooking(desks[deskIndex - 1].Id, userName, DateTime.Today, hours, strategy);
+            
+            if (result.IsSuccess)
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("УСПІХ: Стіл успішно заброньовано! Дані збережено в JSON.");
+            }
+            else
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine($"ПОМИЛКА: {result.ErrorMessage}");
+            }
+            Console.ResetColor();
+            break;
+
+        case "2":
+            var activeBookings = bookingService.GetActiveBookings().ToList();
+            if (!activeBookings.Any())
+            {
+                Console.WriteLine("Немає активних бронювань для скасування.");
+                break;
+            }
+
+            Console.WriteLine("\nАктивні бронювання:");
+            for (int i = 0; i < activeBookings.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {activeBookings[i].UserName} (Сума: {activeBookings[i].TotalPrice} грн)");
+            }
+            Console.Write("Оберіть номер для скасування: ");
+            
+            if (int.TryParse(Console.ReadLine(), out int cancelIndex) && cancelIndex >= 1 && cancelIndex <= activeBookings.Count)
+            {
+                var cancelResult = bookingService.CancelBooking(activeBookings[cancelIndex - 1].Id);
+                if (cancelResult.IsSuccess)
+                {
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    Console.WriteLine("Бронювання успішно скасовано. JSON оновлено.");
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine($"Помилка: {cancelResult.ErrorMessage}");
+                }
+                Console.ResetColor();
+            }
+            break;
+
+        case "3":
+            Console.WriteLine("\n--- Активні бронювання ---");
+            var active = bookingService.GetActiveBookings().ToList();
+            if (!active.Any()) Console.WriteLine("Пусто.");
+            foreach (var b in active)
+            {
+                Console.WriteLine($"- {b.UserName} на {b.Date:dd.MM.yyyy}, {b.Hours} год. (Сума: {b.TotalPrice} грн)");
+            }
+            break;
+
+        case "4":
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine($"\nЗагальний прибуток коворкінгу: {bookingService.CalculateTotalRevenue()} грн");
+            Console.ResetColor();
+            break;
+
+        case "5":
+            Console.WriteLine("\n--- Популярність столів ---");
+            var desksDict = repository.GetAllDesks().ToDictionary(d => d.Id, d => d.Name);
+            foreach (var stat in bookingService.GetDeskPopularity())
+            {
+                string name = desksDict.ContainsKey(stat.Key) ? desksDict[stat.Key] : "Невідомий стіл";
+                Console.WriteLine($"- {name}: {stat.Value} бронювань");
+            }
+            break;
+
+        case "0":
+            Console.WriteLine("Вихід з програми...");
+            return;
+
+        default:
+            Console.WriteLine("Невідома команда. Спробуйте ще раз.");
+            break;
+    }
 }
-else
-{
-    Console.ForegroundColor = ConsoleColor.Yellow;
-    Console.WriteLine($"СИСТЕМА ЗАХИСТИЛА ДАНІ: {secondResult.ErrorMessage}");
-    Console.ResetColor();
-}
-
-Console.WriteLine("\nДемонстрацію першої ітерації завершено.");
