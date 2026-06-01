@@ -31,6 +31,11 @@ while (true)
     Console.Write("Оберіть дію: ");
 
     var choice = Console.ReadLine();
+    if (choice is null)
+    {
+        Console.WriteLine("\nВвід завершено. Вихід з програми...");
+        return;
+    }
 
     switch (choice)
     {
@@ -55,7 +60,7 @@ while (true)
             if (!int.TryParse(Console.ReadLine(), out int hours)) hours = 1;
 
             Console.WriteLine("Оберіть тариф: 1 - Стандартний, 2 - Студентський (-20%)");
-            string tariff = Console.ReadLine();
+            string tariff = Console.ReadLine() ?? "1";
             
             // Використання патерну Strategy
             IPriceCalculationStrategy strategy = tariff == "2" 
@@ -67,7 +72,8 @@ while (true)
             if (result.IsSuccess)
             {
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("УСПІХ: Стіл успішно заброньовано! Дані збережено в JSON.");
+                var totalPrice = strategy.CalculatePrice(desks[deskIndex - 1].PricePerHour, hours);
+                Console.WriteLine($"УСПІХ: Стіл успішно заброньовано! Сума: {totalPrice} грн. Дані збережено в JSON.");
             }
             else
             {
@@ -128,7 +134,14 @@ while (true)
         case "5":
             Console.WriteLine("\n--- Популярність столів ---");
             var desksDict = repository.GetAllDesks().ToDictionary(d => d.Id, d => d.Name);
-            foreach (var stat in bookingService.GetDeskPopularity())
+            var popularity = bookingService.GetDeskPopularity();
+            if (!popularity.Any())
+            {
+                Console.WriteLine("Пусто.");
+                break;
+            }
+
+            foreach (var stat in popularity)
             {
                 string name = desksDict.ContainsKey(stat.Key) ? desksDict[stat.Key] : "Невідомий стіл";
                 Console.WriteLine($"- {name}: {stat.Value} бронювань");

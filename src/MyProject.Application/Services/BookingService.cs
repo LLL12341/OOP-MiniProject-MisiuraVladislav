@@ -35,6 +35,8 @@ public class BookingService
 
     public Result MakeBooking(Guid deskId, string userName, DateTime date, int hours, IPriceCalculationStrategy priceStrategy)
     {
+        if (hours <= 0) return Result.Failure("Кількість годин має бути більшою за 0.");
+
         var desk = _repository.GetAllDesks().FirstOrDefault(d => d.Id == deskId);
         if (desk == null) return Result.Failure("Стіл не знайдено.");
 
