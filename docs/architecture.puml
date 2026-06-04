@@ -1,0 +1,35 @@
+@startuml
+skinparam componentStyle rectangle
+
+package "Console" {
+  [Program]
+}
+
+package "Application" {
+  [BookingService]
+}
+
+package "Domain" {
+  [Booking]
+  [Desk]
+  [IBookingRepository]
+  [IPriceCalculationStrategy]
+  [Result]
+}
+
+package "Infrastructure" {
+  [FileBookingRepository]
+  [InMemoryBookingRepository]
+}
+
+[Program] --> [BookingService]
+[Program] --> [FileBookingRepository]
+[BookingService] --> [IBookingRepository]
+[BookingService] --> [IPriceCalculationStrategy]
+[BookingService] --> [Booking]
+[BookingService] --> [Result]
+[FileBookingRepository] ..|> [IBookingRepository]
+[InMemoryBookingRepository] ..|> [IBookingRepository]
+
+@enduml
+

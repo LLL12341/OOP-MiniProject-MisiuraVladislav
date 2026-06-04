@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+
+actor User
+
+rectangle "Coworking Booking System" {
+  usecase "Book desk" as UC1
+  usecase "Cancel booking" as UC2
+  usecase "View active bookings" as UC3
+  usecase "View total revenue" as UC4
+  usecase "View desk popularity" as UC5
+  usecase "Persist data" as UC6
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+UC1 --> UC6
+UC2 --> UC6
+
+@enduml
+

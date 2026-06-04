@@ -499,6 +499,20 @@
         "runtime": {
           "bin/placeholder/MyProject.Domain.dll": {}
         }
+      },
+      "MyProject.Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "MyProject.Application": "1.0.0",
+          "MyProject.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/MyProject.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/MyProject.Infrastructure.dll": {}
+        }
       }
     }
   },
@@ -1213,6 +1227,11 @@
       "type": "project",
       "path": "../../src/MyProject.Domain/MyProject.Domain.csproj",
       "msbuildProject": "../../src/MyProject.Domain/MyProject.Domain.csproj"
+    },
+    "MyProject.Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "../../src/MyProject.Infrastructure/MyProject.Infrastructure.csproj",
+      "msbuildProject": "../../src/MyProject.Infrastructure/MyProject.Infrastructure.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -1221,6 +1240,7 @@
       "Moq >= 4.20.72",
       "MyProject.Application >= 1.0.0",
       "MyProject.Domain >= 1.0.0",
+      "MyProject.Infrastructure >= 1.0.0",
       "coverlet.collector >= 6.0.2",
       "coverlet.msbuild >= 10.0.1",
       "xunit >= 2.9.2",
@@ -1264,6 +1284,9 @@
             },
             "C:\\Users\\Администратор\\Desktop\\34 Lr\\OOP-MiniProject-MisiuraVladislav\\src\\MyProject.Domain\\MyProject.Domain.csproj": {
               "projectPath": "C:\\Users\\Администратор\\Desktop\\34 Lr\\OOP-MiniProject-MisiuraVladislav\\src\\MyProject.Domain\\MyProject.Domain.csproj"
+            },
+            "C:\\Users\\Администратор\\Desktop\\34 Lr\\OOP-MiniProject-MisiuraVladislav\\src\\MyProject.Infrastructure\\MyProject.Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\Администратор\\Desktop\\34 Lr\\OOP-MiniProject-MisiuraVladislav\\src\\MyProject.Infrastructure\\MyProject.Infrastructure.csproj"
             }
           }
         }
