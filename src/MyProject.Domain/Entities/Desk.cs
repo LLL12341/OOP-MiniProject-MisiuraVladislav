@@ -2,9 +2,11 @@ namespace MyProject.Domain.Entities;
 
 public class Desk
 {
-    public Guid Id { get; private set; }
-    public string Name { get; private set; }
-    public decimal PricePerHour { get; private set; }
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Name { get; set; } = string.Empty;
+    public decimal PricePerHour { get; set; }
+
+    public Desk() { }
 
     public Desk(string name, decimal pricePerHour)
     {
@@ -14,7 +16,6 @@ public class Desk
         if (pricePerHour <= 0)
             throw new ArgumentException("Ціна має бути більшою за нуль!");
 
-        Id = Guid.NewGuid();
         Name = name;
         PricePerHour = pricePerHour;
     }
